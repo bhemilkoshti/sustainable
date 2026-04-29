@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Cost Calculator - INR & USD</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>☁️ Cloud Cost Calculator</h1>
+            <p>Show cost in both ₹ INR and $ USD</p>
+        </div>
+
+        <div class="main-content">
+            <div class="calculator-section">
+                <h2 class="section-title">📊 Configuration</h2>
+
+                <div class="providers">
+                    <button class="provider-btn active aws" data-provider="aws">🌥️ AWS</button>
+                    <button class="provider-btn azure" data-provider="azure">🔵 Azure</button>
+                    <button class="provider-btn gcp" data-provider="gcp">📱 GCP</button>
+                </div>
+
+                <div class="time-selector">
+                    <button class="time-btn active" data-time="1">1 Mo</button>
+                    <button class="time-btn" data-time="3">3 Mo</button>
+                    <button class="time-btn" data-time="6">6 Mo</button>
+                    <button class="time-btn" data-time="9">9 Mo</button>
+                    <button class="time-btn" data-time="12">12 Mo</button>
+                </div>
+
+                <div class="input-group">
+                    <label>💻 Compute Instances</label>
+                    <input type="number" id="computeInstances" value="2" min="0">
+                </div>
+
+                <div class="input-group">
+                    <label>💾 Storage (GB)</label>
+                    <input type="number" id="storageGB" value="100" min="0">
+                </div>
+
+                <div class="input-group">
+                    <label>📤 Data Transfer Out (GB)</label>
+                    <input type="number" id="dataTransferGB" value="50" min="0">
+                </div>
+
+                <div class="input-group">
+                    <label>⏰ Compute Hours/Month</label>
+                    <input type="number" id="computeHours" value="730" min="0">
+                </div>
+
+                <div class="cost-display">
+                    <div class="total-cost" id="totalCost">₹0<br><small>$0.00</small></div>
+                    <div id="providerLabel">AWS - Total Cost</div>
+
+                    <div class="cost-breakdown">
+                        <div class="cost-item">
+                            <span id="computeCost">₹0<br><small>$0.00</small></span>
+                            <small>Compute</small>
+                        </div>
+                        <div class="cost-item">
+                            <span id="storageCost">₹0<br><small>$0.00</small></span>
+                            <small>Storage</small>
+                        </div>
+                        <div class="cost-item">
+                            <span id="transferCost">₹0<br><small>$0.00</small></span>
+                            <small>Transfer</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-section">
+                <div class="chart-box">
+                    <h3>📈 Cost Comparison (All Providers)</h3>
+                    <div class="chart-container">
+                        <canvas id="costChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-box">
+                    <h3>🥧 Provider Share (AWS, GCP, Azure)</h3>
+                    <div class="chart-container">
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-box">
+                    <h3>📉 Compute, Storage, Transfer Cost</h3>
+                    <div class="chart-container">
+                        <canvas id="lineChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
